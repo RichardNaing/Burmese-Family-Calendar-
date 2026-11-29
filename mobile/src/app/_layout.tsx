@@ -1,5 +1,4 @@
-import { MartianMono_300Light, MartianMono_400Regular, MartianMono_500Medium, MartianMono_700Bold } from '@expo-google-fonts/martian-mono';
-import { NotoSansMyanmar_400Regular, NotoSansMyanmar_700Bold, useFonts } from '@expo-google-fonts/noto-sans-myanmar';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router/stack';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
@@ -9,8 +8,13 @@ import { C } from '../lib/theme';
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
-    NotoSansMyanmar_400Regular, NotoSansMyanmar_700Bold,
-    MartianMono_300Light, MartianMono_400Regular, MartianMono_500Medium, MartianMono_700Bold,
+    // bundled from assets/fonts so web exports never reference node_modules paths
+    NotoSansMyanmar_400Regular: require('../../assets/fonts/NotoSansMyanmar_400Regular.ttf'),
+    NotoSansMyanmar_700Bold: require('../../assets/fonts/NotoSansMyanmar_700Bold.ttf'),
+    MartianMono_300Light: require('../../assets/fonts/MartianMono_300Light.ttf'),
+    MartianMono_400Regular: require('../../assets/fonts/MartianMono_400Regular.ttf'),
+    MartianMono_500Medium: require('../../assets/fonts/MartianMono_500Medium.ttf'),
+    MartianMono_700Bold: require('../../assets/fonts/MartianMono_700Bold.ttf'),
   });
   return (
     <SafeAreaProvider>
