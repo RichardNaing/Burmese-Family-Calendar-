@@ -6,4 +6,3 @@ node_modules/
 !mobile/store/screenshots/*.png
 !app/**/*.png
 !docs/app/**/*.png
-!vercel-app/**/*.png

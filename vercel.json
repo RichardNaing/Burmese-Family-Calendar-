@@ -6,10 +6,6 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/app/_expo/:path*", "destination": "/vercel-app/_expo/:path*" },
-    { "source": "/app/assets/:path*", "destination": "/vercel-app/assets/:path*" },
-    { "source": "/app/favicon.ico", "destination": "/vercel-app/favicon.ico" },
-    { "source": "/app", "destination": "/vercel-app/" },
-    { "source": "/app/:path*", "destination": "/vercel-app/" }
+    { "source": "/app/:path((?!_expo/|assets/|favicon\\.ico).*)", "destination": "/app/" }
   ]
 }
