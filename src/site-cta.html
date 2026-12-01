@@ -1,0 +1,57 @@
+<!-- Burmese Calendar · support CTA. Injected at the end of the body by the page builds. -->
+<style>
+.bc-cta{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:50;display:flex;gap:6px;align-items:center;
+ max-width:calc(100vw - 20px);
+ font:500 11px/1 "Martian Mono Variable",ui-monospace,monospace;letter-spacing:.03em}
+.bc-cta a{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;color:#141413;text-decoration:none;
+ white-space:nowrap;
+ background:linear-gradient(135deg,#f6f5f2,#e2dfd9);
+ box-shadow:-.75px -.75px .5px rgba(255,255,255,.9),1px 1px 2px rgba(52,46,36,.25),inset 0 0 0 .5px rgba(20,20,19,.08);
+ transition:transform .12s cubic-bezier(.2,.8,.2,1)}
+.bc-cta a:active{transform:translateY(1px)}
+.bc-cta a:focus-visible{outline:1.5px solid #141413;outline-offset:2px}
+.bc-cta .my{font-family:"Noto Sans Myanmar","Pyidaungsu","Padauk","Myanmar Text","Myanmar Sangam MN",sans-serif;font-size:11.5px;letter-spacing:0;line-height:1.45}
+.bc-cta .dot{width:7px;height:7px;border-radius:50%;background:#b02a1f;flex:none}
+.bc-cta button{border:0;background:none;color:#8b8983;font:inherit;cursor:pointer;padding:4px;line-height:1}
+.bc-cta button:focus-visible{outline:1.5px solid #141413;outline-offset:2px}
+/* Main calendar: a right-aligned row under the existing black bar.
+   Wall, month, and year all start below it, so the pill never sits on a day. */
+body:has(.bar) .bc-cta{
+  top:56px;right:0;bottom:auto;left:0;transform:none;
+  justify-content:flex-end;width:100%;max-width:none;box-sizing:border-box;
+  padding:8px 16px 10px;background:#1a1a1a;z-index:6}
+body:has(.bar) .bc-cta button{color:#c8c4bc}
+body:has(.bar) .bc-cta a:focus-visible,
+body:has(.bar) .bc-cta button:focus-visible{outline-color:#e9d9a6}
+body:has(.bar):has(#bcCta) .wall{top:104px}
+body:has(.bar):has(#bcCta) #app{padding-top:48px}
+/* Tactile: centered above the board. A bottom corner pill lands on the ball
+   or the hint once the 540px card fills the window. */
+body:has(#stage) .bc-cta{
+  top:max(12px,env(safe-area-inset-top));bottom:auto;left:50%;right:auto;
+  transform:translateX(-50%);background:transparent;width:auto;
+  max-width:calc(100vw - 20px);padding:0;justify-content:center}
+body:has(#stage):has(#bcCta){padding-top:calc(52px + env(safe-area-inset-top))}
+@media (max-width:520px){
+  body:has(.bar) .bc-cta{justify-content:center}
+}
+@media (max-width:480px){
+  .bc-cta .hide-sm{display:none}
+}
+@media print{
+  .bc-cta{display:none !important}
+  body:has(.bar):has(#bcCta) .wall{top:56px !important}
+  body:has(.bar):has(#bcCta) #app{padding-top:0 !important}
+  body:has(#stage):has(#bcCta){padding-top:16px !important}
+}
+</style>
+<div class="bc-cta" id="bcCta" role="complementary" aria-label="Support this calendar">
+  <a href="https://rnbotfamily.gumroad.com/l/hepkly" target="_blank" rel="noopener">
+    <i class="dot" aria-hidden="true"></i>2027 PDF + Sync<span class="my hide-sm">· ပြက္ခဒိန်</span></a>
+  <a href="https://ko-fi.com/s/9d2556f2ed" target="_blank" rel="noopener">☕ <span class="hide-sm">Support</span><span class="my">ကူညီရန်</span></a>
+  <button type="button" aria-label="Hide" onclick="document.getElementById('bcCta').remove();try{localStorage.setItem('bcCtaHidden',Date.now())}catch(e){}">×</button>
+</div>
+<script>
+// Stays hidden for 14 days after someone closes it
+try{const t=+localStorage.getItem('bcCtaHidden');if(t&&Date.now()-t<12096e5)document.getElementById('bcCta').remove()}catch(e){}
+</script>
