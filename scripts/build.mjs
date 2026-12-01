@@ -21,6 +21,9 @@ const a = html.indexOf('<link rel="preconnect"');
 const b = html.indexOf('rel="stylesheet">') + 'rel="stylesheet">'.length;
 html = html.slice(0, a) + `<style>${css}</style>` + html.slice(b);
 html = html.replace('/*ENGINE*/', () => engineSource().replaceAll('</script', '<\\/script'));
+const ctaMarker = '<!--SITE_CTA-->';
+if (!html.includes(ctaMarker)) throw new Error('src/app.html is missing <!--SITE_CTA-->');
+html = html.replace(ctaMarker, () => readFileSync('src/site-cta.html', 'utf8').trimEnd());
 writeFileSync('index.html', html);
 // Copy for GitHub Pages when the source folder is set to /docs.
 writeFileSync('docs/index.html', html);
